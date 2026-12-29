@@ -1,3 +1,4 @@
+import 'package:docaap/core/widget/doctor_or_%20patient/button_of_selection.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
@@ -145,7 +146,7 @@ class _TextAndLogoState extends State<TextAndLogo> {
         Spacing.Height(20.h),
         confirmationMessage(),
         Spacing.Height(10.h),
-        ButtonOfselection(
+        SelectionButton(
           text: 'Continue',
           onPressed: selectedrole.isNotEmpty
               ? () => navigateToTheConfirmScreen(context)
