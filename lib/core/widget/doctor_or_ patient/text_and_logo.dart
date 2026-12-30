@@ -1,5 +1,6 @@
 import 'package:docaap/core/widget/doctor_or_%20patient/button_of_selection.dart';
 import 'package:docaap/core/widget/doctor_or_%20patient/doctor.dart';
+import 'package:docaap/core/widget/doctor_or_%20patient/navigate_to_Doctor_screen_and_patient.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,7 @@ import '../../helpers/spacing.dart';
 import '../../theming/textstyle.dart';
 
 import '../login_screen_doc_app/loginscren.dart';
+
 class TextAndLogo extends StatefulWidget {
   const TextAndLogo();
 
@@ -22,13 +24,7 @@ class _TextAndLogoState extends State<TextAndLogo> {
 
     return GestureDetector(
       onTap: () {
-        setState(() {
-          if (isSelected) {
-            theRoleSelected = '';
-          } else {
-            theRoleSelected = role;
-          }
-        });
+        setState(() => theRoleSelected = isSelected ? '' : role);
       },
       child: AnimatedScale(
         scale: isOtherSelected ? 0.80 : 1.0,
@@ -79,30 +75,14 @@ class _TextAndLogoState extends State<TextAndLogo> {
     }
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Text(
         theRoleSelected == 'doctor'
             ? 'Are you sure you want to continue as a Doctor?'
             : 'Are you sure you want to continue as a Patient?',
-        style: AppTextStyle.blackWithW700.copyWith(fontSize: 15),
+        style: AppTextStyle.blackWithW700.copyWith(fontSize: 15.sp),
       ),
     );
-  }
-
-  void navigateToTheConfirmScreen(BuildContext context) {
-    if (theRoleSelected == 'doctor') {
-      // Navigate to the doctor confirmation screen
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => loginscreen()),
-      );
-    } else if (theRoleSelected == 'patient') {
-      // Navigate to the patient confirmation screen
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => Doctor()),
-      );
-    }
   }
 
   @override
@@ -145,7 +125,11 @@ class _TextAndLogoState extends State<TextAndLogo> {
         SelectionButton(
           text: 'Continue',
           onPressed: theRoleSelected.isNotEmpty
-              ? () => navigateToTheConfirmScreen(context)
+              ? () =>
+                    NavigateToDoctorScreenAndPatient.navigateToTheConfirmScreen(
+                      context,
+                      theRoleSelected,
+                    )
               : null,
         ),
         Spacing.Height(16.h),
