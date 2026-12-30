@@ -18,51 +18,7 @@ class TextAndLogo extends StatefulWidget {
 }
 
 class _TextAndLogoState extends State<TextAndLogo> {
-  String theRoleSelected = '';
-  Widget whitecard(String contentOnTheCard, IconData icon, String role) {
-    bool isSelected = theRoleSelected == role;
-    final bool isOtherSelected = theRoleSelected != '' && !isSelected;
-
-    return GestureDetector(
-      onTap: () {
-        setState(() => theRoleSelected = isSelected ? '' : role);
-      },
-      child: AnimatedScale(
-        scale: isOtherSelected ? 0.80 : 1.0,
-        duration: Duration(milliseconds: 200),
-        curve: Curves.easeOut,
-        child: Opacity(
-          opacity: isOtherSelected ? 0.25 : 1.0,
-          child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            width: double.infinity,
-            height: 90.h,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: isSelected ? Color(0xFF16A34A) : Color(0xFF247CFF),
-                width: isSelected ? 2.4 : 1.4,
-              ),
-              color: Color(0Xe4eeedf1),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Center(
-                  child: Text(
-                    contentOnTheCard,
-                    style: AppTextStyle.docAndPatientSelection,
-                  ),
-                ),
-                Spacing.width(10.w),
-                Icon(icon),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+ 
 
   
   @override
@@ -95,24 +51,7 @@ class _TextAndLogoState extends State<TextAndLogo> {
             ),
           ),
         ),
-        Spacing.Height(20.h),
-        whitecard('I am a doctor', Icons.medical_services_outlined, 'doctor'),
-        Spacing.Height(20.h),
-        whitecard('I am a patient', Icons.person, 'patient'),
-        Spacing.Height(20.h),
-       ConfirmedMessage.confirmationMessage(theRoleSelected),
-        Spacing.Height(10.h),
-        SelectionButton(
-          text: 'Continue',
-          onPressed: theRoleSelected.isNotEmpty
-              ? () =>
-                    NavigateToDoctorScreenAndPatient.navigateToTheConfirmScreen(
-                      context,
-                      theRoleSelected,
-                    )
-              : null,
-        ),
-        Spacing.Height(16.h),
+       
       ],
     );
   }
