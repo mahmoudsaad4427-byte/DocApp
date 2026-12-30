@@ -18,9 +18,6 @@ class TextAndLogo extends StatefulWidget {
 }
 
 class _TextAndLogoState extends State<TextAndLogo> {
- 
-
-  
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -51,7 +48,6 @@ class _TextAndLogoState extends State<TextAndLogo> {
             ),
           ),
         ),
-       
       ],
     );
   }

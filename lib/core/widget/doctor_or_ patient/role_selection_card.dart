@@ -8,15 +8,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../helpers/spacing.dart';
 import '../doctor_or_%20patient/text_and_logo.dart';
 
-class RoleSelectionCard extends StatefulWidget {
-  const RoleSelectionCard({super.key});
+class RoleSelectionCardScreen extends StatefulWidget {
+  const RoleSelectionCardScreen({super.key});
 
   @override
-  State<RoleSelectionCard> createState() => _RoleSelectionCardState();
+  State<RoleSelectionCardScreen> createState() => _RoleSelectionCardState();
 }
 
-class _RoleSelectionCardState extends State<RoleSelectionCard> {
- String theRoleSelected = '';
+class _RoleSelectionCardState extends State<RoleSelectionCardScreen> {
+  String theRoleSelected = '';
 
   Widget whitecard(String contentOnTheCard, IconData icon, String role) {
     bool isSelected = theRoleSelected == role;
@@ -75,24 +75,32 @@ class _RoleSelectionCardState extends State<RoleSelectionCard> {
               Container(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [Spacing.Height(20.h), TextAndLogo(), Spacing.Height(20.h),
-        whitecard('I am a doctor', Icons.medical_services_outlined, 'doctor'),
-        Spacing.Height(20.h),
-        whitecard('I am a patient', Icons.person, 'patient'),
-        Spacing.Height(20.h),
-       ConfirmedMessage.confirmationMessage(theRoleSelected),
-        Spacing.Height(10.h),
-        SelectionButton(
-          text: 'Continue',
-          onPressed: theRoleSelected.isNotEmpty
-              ? () =>
-                    NavigateToDoctorScreenAndPatient.navigateToTheConfirmScreen(
-                      context,
-                      theRoleSelected,
-                    )
-              : null,
-        ),
-        Spacing.Height(16.h),],
+                  children: [
+                    Spacing.Height(20.h),
+                    TextAndLogo(),
+                    Spacing.Height(20.h),
+                    whitecard(
+                      'I am a doctor',
+                      Icons.medical_services_outlined,
+                      'doctor',
+                    ),
+                    Spacing.Height(20.h),
+                    whitecard('I am a patient', Icons.person, 'patient'),
+                    Spacing.Height(20.h),
+                    ConfirmedMessage.confirmationMessage(theRoleSelected),
+                    Spacing.Height(10.h),
+                    SelectionButton(
+                      text: 'Continue',
+                      onPressed: theRoleSelected.isNotEmpty
+                          ? () =>
+                                NavigateToDoctorScreenAndPatient.navigateToTheConfirmScreen(
+                                  context,
+                                  theRoleSelected,
+                                )
+                          : null,
+                    ),
+                    Spacing.Height(16.h),
+                  ],
                 ),
               ),
             ],
