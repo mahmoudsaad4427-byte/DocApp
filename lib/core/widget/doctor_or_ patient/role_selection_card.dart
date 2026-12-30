@@ -17,13 +17,11 @@ class RoleSelectionCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-               
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [Spacing.Height(20.h), TextAndLogo()],
                 ),
               ),
-              
             ],
           ),
         ),

@@ -1,14 +1,12 @@
 import 'package:docaap/core/widget/doctor_or_%20patient/button_of_selection.dart';
+import 'package:docaap/core/widget/doctor_or_%20patient/doctor.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../helpers/spacing.dart';
 import '../../theming/textstyle.dart';
-import '../doctor_or_%20patient/button_of-selection.dart';
-import '../doctor_or_%20patient/patient.dart';
-import '../login_screen_doc_app/loginscren.dart';
 
+import '../login_screen_doc_app/loginscren.dart';
 class TextAndLogo extends StatefulWidget {
   const TextAndLogo();
 
@@ -17,20 +15,18 @@ class TextAndLogo extends StatefulWidget {
 }
 
 class _TextAndLogoState extends State<TextAndLogo> {
-  bool isBig = false;
-  String selectedrole = '';
-
+  String theRoleSelected = '';
   Widget whitecard(String contentOnTheCard, IconData icon, String role) {
-    bool isSelected = selectedrole == role;
-    final bool isOtherSelected = selectedrole != '' && !isSelected;
+    bool isSelected = theRoleSelected == role;
+    final bool isOtherSelected = theRoleSelected != '' && !isSelected;
 
     return GestureDetector(
       onTap: () {
         setState(() {
           if (isSelected) {
-            selectedrole = '';
+            theRoleSelected = '';
           } else {
-            selectedrole = role;
+            theRoleSelected = role;
           }
         });
       },
@@ -72,7 +68,7 @@ class _TextAndLogoState extends State<TextAndLogo> {
   }
 
   Widget confirmationMessage() {
-    if (selectedrole.isEmpty) {
+    if (theRoleSelected.isEmpty) {
       return Container(
         margin: EdgeInsets.symmetric(horizontal: 25.w),
         child: Text(
@@ -85,7 +81,7 @@ class _TextAndLogoState extends State<TextAndLogo> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16),
       child: Text(
-        selectedrole == 'doctor'
+        theRoleSelected == 'doctor'
             ? 'Are you sure you want to continue as a Doctor?'
             : 'Are you sure you want to continue as a Patient?',
         style: AppTextStyle.blackWithW700.copyWith(fontSize: 15),
@@ -94,17 +90,17 @@ class _TextAndLogoState extends State<TextAndLogo> {
   }
 
   void navigateToTheConfirmScreen(BuildContext context) {
-    if (selectedrole == 'doctor') {
+    if (theRoleSelected == 'doctor') {
       // Navigate to the doctor confirmation screen
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => loginscreen()),
       );
-    } else if (selectedrole == 'patient') {
+    } else if (theRoleSelected == 'patient') {
       // Navigate to the patient confirmation screen
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => Patient()),
+        MaterialPageRoute(builder: (context) => Doctor()),
       );
     }
   }
@@ -127,9 +123,9 @@ class _TextAndLogoState extends State<TextAndLogo> {
         Spacing.Height(20.h),
 
         Container(
-          margin: EdgeInsets.only(left: 28..w),
+          margin: EdgeInsets.only(left: 28.w),
           child: Align(
-            alignment: AlignmentGeometry.topLeft,
+            alignment: AlignmentGeometry.topStart,
             child: Text(
               'Select your role',
               style: AppTextStyle.blackWithW700.copyWith(
@@ -148,7 +144,7 @@ class _TextAndLogoState extends State<TextAndLogo> {
         Spacing.Height(10.h),
         SelectionButton(
           text: 'Continue',
-          onPressed: selectedrole.isNotEmpty
+          onPressed: theRoleSelected.isNotEmpty
               ? () => navigateToTheConfirmScreen(context)
               : null,
         ),
