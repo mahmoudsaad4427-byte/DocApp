@@ -1,7 +1,7 @@
-import 'package:docaap/core/widget/doctor_or_%20patient/doctor.dart';
-import 'package:docaap/core/widget/login_screen_doc_app/loginscren.dart';
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../doctor_or_%20patient/doctor.dart';
+import '../login_screen_doc_app/loginscren.dart';
 
 class NavigateToDoctorScreenAndPatient {
 

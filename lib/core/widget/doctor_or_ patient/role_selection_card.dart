@@ -1,11 +1,11 @@
-import 'package:docaap/core/theming/textstyle.dart';
-import 'package:docaap/core/widget/doctor_or_%20patient/button_of_selection.dart';
-import 'package:docaap/core/widget/doctor_or_%20patient/confirmed_message.dart';
-import 'package:docaap/core/widget/doctor_or_%20patient/navigate_to_Doctor_screen_and_patient.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/spacing.dart';
+import '../../theming/textstyle.dart';
+import '../doctor_or_%20patient/button_of_selection.dart';
+import '../doctor_or_%20patient/confirmed_message.dart';
+import '../doctor_or_%20patient/navigate_to_Doctor_screen_and_patient.dart';
 import '../doctor_or_%20patient/text_and_logo.dart';
 
 class RoleSelectionCardScreen extends StatefulWidget {
@@ -33,7 +33,7 @@ class _RoleSelectionCardState extends State<RoleSelectionCardScreen> {
         child: Opacity(
           opacity: isOtherSelected ? 0.25 : 1.0,
           child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
             width: double.infinity,
             height: 90.h,
             decoration: BoxDecoration(
@@ -86,7 +86,7 @@ class _RoleSelectionCardState extends State<RoleSelectionCardScreen> {
                     ),
                     Spacing.Height(20.h),
                     whitecard('I am a patient', Icons.person, 'patient'),
-                    Spacing.Height(20.h),
+                    Spacing.Height(8.h),
                     ConfirmedMessage.confirmationMessage(theRoleSelected),
                     Spacing.Height(10.h),
                     SelectionButton(

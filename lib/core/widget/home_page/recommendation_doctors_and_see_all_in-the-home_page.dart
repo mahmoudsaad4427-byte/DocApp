@@ -1,3 +1,4 @@
+import 'package:docaap/core/widget/home_page/SeeAllRecommendationOfDoctorsInTheHomePage.dart';
 import 'package:flutter/material.dart';
 
 import '../../theming/textstyle.dart';
@@ -21,9 +22,11 @@ class RecommendationDoctorsAndSeeAllInthehomePage extends StatelessWidget {
                     Container(
                       margin: EdgeInsets.only(right: 8),
             
-                      child: Text(
-                        'See All',
-                        style: AppTextStyle.blueWithW40013Size,
+                      child: GestureDetector(onTap: (){Navigator.push(context, MaterialPageRoute(builder: (context)=>Seeallrecommendationofdoctorsinthehomepage()));},
+                        child: Text(
+                          'See All',
+                          style: AppTextStyle.blueWithW40013Size,
+                        ),
                       ),
                     ),
                   ],

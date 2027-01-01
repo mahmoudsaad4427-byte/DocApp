@@ -15,7 +15,7 @@ class SelectionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isDisabled = onPressed == null;
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 25.w),
+      margin: EdgeInsets.symmetric(horizontal: 25.w,vertical: 40.h),
       child: TextButton(
         onPressed: onPressed,
 

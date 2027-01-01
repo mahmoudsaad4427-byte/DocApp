@@ -1,9 +1,9 @@
-import 'package:docaap/core/theming/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../helpers/spacing.dart';
+import '../../theming/colors.dart';
 import 'appbar_Home_screen.dart';
 import 'book%20_and%20_schedule%20_with%20_nearest%20%D9%80doctor.dart';
 import 'doctor_speciality.dart';
@@ -56,10 +56,11 @@ class HomePage extends StatelessWidget {
                 AppbarHomeScreen(),
                 Spacing.Height(23.h),
                 BookAndScheduleWithNearestDoctor(),
-                Spacing.Height(20.h),
+                Spacing.Height(24.h),
                 DoctorSpeciality(),
                 Spacing.Height(16.h),
                 HorizontalListForDepartment(),
+                Spacing.Height(12.h),
                 RecommendationDoctorsAndSeeAllInthehomePage(),
                 Spacing.Height(20.h),
                 VirticalListOfDoctors(),

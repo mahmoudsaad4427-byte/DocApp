@@ -1,8 +1,9 @@
-import 'package:docaap/core/helpers/spacing.dart';
-import 'package:docaap/core/theming/colors.dart';
-import 'package:docaap/core/theming/textstyle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../helpers/spacing.dart';
+import '../../theming/colors.dart';
+import '../../theming/textstyle.dart';
 
 class BookAndScheduleWithNearestDoctor extends StatelessWidget {
   const BookAndScheduleWithNearestDoctor({super.key});

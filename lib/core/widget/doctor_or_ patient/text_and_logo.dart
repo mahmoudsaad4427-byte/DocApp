@@ -1,14 +1,9 @@
-import 'package:docaap/core/widget/doctor_or_%20patient/button_of_selection.dart';
-import 'package:docaap/core/widget/doctor_or_%20patient/confirmed_message.dart';
-import 'package:docaap/core/widget/doctor_or_%20patient/doctor.dart';
-import 'package:docaap/core/widget/doctor_or_%20patient/navigate_to_Doctor_screen_and_patient.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '../../helpers/spacing.dart';
 import '../../theming/textstyle.dart';
-
-import '../login_screen_doc_app/loginscren.dart';
 
 class TextAndLogo extends StatefulWidget {
   const TextAndLogo();
@@ -41,10 +36,7 @@ class _TextAndLogoState extends State<TextAndLogo> {
             alignment: AlignmentGeometry.topStart,
             child: Text(
               'Select your role',
-              style: AppTextStyle.blackWithW700.copyWith(
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w400,
-              ),
+              style: AppTextStyle.howYoWilUseDocDocApp,
             ),
           ),
         ),

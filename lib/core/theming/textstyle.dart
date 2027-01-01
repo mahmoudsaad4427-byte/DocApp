@@ -20,7 +20,10 @@ class AppTextStyle {
   static TextStyle graywithw500 = TextStyle(
     fontSize: 14.sp,
     fontWeight: FontsWeight.medium,
-    color: ColorsManager.gray,
+    color: ColorsManager.myblue,
+    height: 1.5,
+    letterSpacing: 1.3,
+    
    
   );
   static TextStyle AppleFacbookGoogleAndFacbookButtonStyle = TextStyle(

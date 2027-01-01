@@ -1,3 +1,6 @@
+import 'package:docaap/core/features/Auth/data/logic/cubit/cubit/cubit/cubit/doctor_name_andage_cubit.dart';
+import 'package:docaap/core/features/Auth/data/repos/home_page_repo.dart';
+import 'package:docaap/core/networking/api_survices_home_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,7 +30,9 @@ class DocApp extends StatelessWidget {
             ),
             
           ),
-          BlocProvider(create: (context)=>SiginInWithGoogleCubit(AuthRepoWithGoogle()))
+          BlocProvider(create: (context)=>SiginInWithGoogleCubit(AuthRepoWithGoogle())),
+          BlocProvider(create: (context)=>DoctorNameAndageCubit(HomePageRepo(ApiSurvicesHomePage())))
+          
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

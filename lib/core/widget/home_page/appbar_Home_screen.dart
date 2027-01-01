@@ -1,14 +1,29 @@
+import 'package:docaap/core/widget/home_page/search_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../helpers/spacing.dart';
 import '../../helpers/the_tilte_of_the_screen.dart';
-import '../../theming/colors.dart';
 import '../../theming/textstyle.dart';
 
-class AppbarHomeScreen extends StatelessWidget {
+class AppbarHomeScreen extends StatefulWidget {
   const AppbarHomeScreen({super.key});
+
+  @override
+  State<AppbarHomeScreen> createState() => _AppbarHomeScreenState();
+}
+
+class _AppbarHomeScreenState extends State<AppbarHomeScreen> {
+   bool clickOn = false;
+
+Widget searchAction(){
+ return IconButton(onPressed: (){
+ Navigator.push(context, MaterialPageRoute(builder: (_)=>SearchPage()));
+   
+ }, icon: Icon(Icons.search));
+ 
+ 
+}
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +46,7 @@ class AppbarHomeScreen extends StatelessWidget {
             ],
           ),
            Spacer(flex: 1,),
-          IconButton(onPressed: (){}, icon: Icon(Icons.search,size: 30.r,)),
+          searchAction()
         
         ],
       ),

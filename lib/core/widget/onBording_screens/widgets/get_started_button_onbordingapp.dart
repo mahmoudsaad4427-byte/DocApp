@@ -1,3 +1,4 @@
+import 'package:docaap/core/widget/home_page/home_page.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,7 +12,7 @@ class GetStartedButton
   const GetStartedButton
   ({ required this.text, });
   void  navigattotheloginscreen (BuildContext context){
-     Navigator.push(context, MaterialPageRoute(builder: (context)=>RoleSelectionCard()));
+     Navigator.push(context, MaterialPageRoute(builder: (context)=>HomePage()));
   }
 
   @override
